@@ -1,0 +1,306 @@
+/* =============================================================
+   CakeCraft – Onboarding Styles
+   File: assets/css/onboarding.css
+   Pure CSS — no libraries, no heavy animations
+   ============================================================= */
+
+/* ── Welcome Popup Overlay ──────────────────────────────────── */
+.cc-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(74, 25, 66, .55);
+    backdrop-filter: blur(3px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    opacity: 0;
+    transition: opacity .35s ease;
+}
+.cc-overlay.cc-visible { opacity: 1; }
+
+/* ── Welcome Card ───────────────────────────────────────────── */
+.cc-welcome {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2.5rem 2rem 2rem;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(74,25,66,.25);
+    transform: scale(.92) translateY(16px);
+    transition: transform .4s cubic-bezier(.34,1.2,.64,1);
+    position: relative;
+}
+.cc-overlay.cc-visible .cc-welcome {
+    transform: scale(1) translateY(0);
+}
+
+.cc-welcome-icon {
+    font-size: 3.2rem;
+    display: block;
+    margin-bottom: .75rem;
+    animation: cc-wave 1.4s ease infinite;
+}
+@keyframes cc-wave {
+    0%,100% { transform: rotate(0deg);  }
+    25%      { transform: rotate(18deg); }
+    50%      { transform: rotate(-8deg); }
+    75%      { transform: rotate(12deg); }
+}
+
+.cc-welcome h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    color: #4A1942;
+    margin-bottom: .4rem;
+}
+.cc-welcome-sub {
+    color: #757575;
+    font-size: .93rem;
+    margin-bottom: 1.5rem;
+    font-family: 'Nunito', sans-serif;
+}
+
+/* ── Step list inside popup ─────────────────────────────────── */
+.cc-steps-list {
+    list-style: none;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    text-align: left;
+}
+.cc-steps-list li {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: .65rem .85rem;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: .93rem;
+    font-weight: 600;
+    color: #2D2D2D;
+    transition: background .2s;
+}
+.cc-steps-list li:not(:last-child) { margin-bottom: .35rem; }
+.cc-step-num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FF6B9D, #E8457A);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.cc-step-icon { font-size: 1.1rem; }
+
+/* ── "Got it" button ────────────────────────────────────────── */
+.cc-btn-gotit {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .8rem 2.2rem;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #FF6B9D, #E8457A);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(255,107,157,.4);
+    transition: transform .2s, box-shadow .2s;
+}
+.cc-btn-gotit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255,107,157,.5);
+}
+
+/* ── Tooltip ────────────────────────────────────────────────── */
+.cc-tooltip {
+    position: fixed;         /* fixed so it doesn't scroll away */
+    z-index: 10001;
+    background: #4A1942;
+    color: #fff;
+    border-radius: 12px;
+    padding: .75rem 1.1rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: .88rem;
+    font-weight: 600;
+    max-width: 220px;
+    box-shadow: 0 8px 28px rgba(74,25,66,.3);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .28s ease, transform .28s ease;
+    line-height: 1.45;
+}
+.cc-tooltip.cc-tt-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Arrow on tooltip */
+.cc-tooltip::before {
+    content: '';
+    position: absolute;
+    border: 6px solid transparent;
+}
+.cc-tooltip.tt-below::before {
+    top: -12px; left: 50%; transform: translateX(-50%);
+    border-bottom-color: #4A1942;
+}
+.cc-tooltip.tt-above::before {
+    bottom: -12px; left: 50%; transform: translateX(-50%);
+    border-top-color: #4A1942;
+}
+.cc-tooltip.tt-left::before {
+    right: -12px; top: 50%; transform: translateY(-50%);
+    border-left-color: #4A1942;
+}
+
+/* Tooltip header row */
+.cc-tt-header {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin-bottom: .3rem;
+    font-size: .82rem;
+    opacity: .75;
+}
+.cc-tt-text { font-size: .9rem; }
+
+/* Skip / Next row */
+.cc-tt-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: .6rem;
+    pointer-events: all;
+}
+.cc-tt-skip {
+    font-size: .78rem;
+    opacity: .65;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    padding: 0;
+}
+.cc-tt-skip:hover { opacity: 1; }
+.cc-tt-next {
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,.4);
+    background: rgba(255,255,255,.15);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    padding: .3rem .85rem;
+    border-radius: 50px;
+    transition: background .2s;
+}
+.cc-tt-next:hover { background: rgba(255,255,255,.28); }
+
+/* ── Highlight ring on target element ─────────────────────────*/
+.cc-highlight {
+    position: relative;
+    z-index: 9999;
+    border-radius: 10px;
+    box-shadow: 0 0 0 4px rgba(255,107,157,.65),
+                0 0 0 8px rgba(255,107,157,.2);
+    animation: cc-glow .9s ease infinite alternate;
+    transition: box-shadow .3s;
+}
+@keyframes cc-glow {
+    from { box-shadow: 0 0 0 3px rgba(255,107,157,.6), 0 0 0 7px rgba(255,107,157,.15); }
+    to   { box-shadow: 0 0 0 5px rgba(255,107,157,.8), 0 0 0 11px rgba(255,107,157,.25); }
+}
+
+/* ── Step Progress Bar ──────────────────────────────────────── */
+.cc-progress-bar {
+    position: fixed;
+    top: 70px;          /* just below navbar */
+    left: 0; right: 0;
+    z-index: 9998;
+    padding: .6rem 1.5rem;
+    background: linear-gradient(135deg, #4A1942, #7B2D8B);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    opacity: 0;
+    transform: translateY(-100%);
+    transition: opacity .3s, transform .3s;
+    flex-wrap: wrap;
+    gap: .25rem;
+}
+.cc-progress-bar.cc-pb-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.cc-pb-step {
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    font-family: 'Nunito', sans-serif;
+    font-size: .8rem;
+    font-weight: 700;
+    color: rgba(255,255,255,.55);
+    transition: color .3s;
+    white-space: nowrap;
+}
+.cc-pb-step.active { color: #fff; }
+.cc-pb-step.done   { color: rgba(255,255,255,.75); }
+
+.cc-pb-dot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.15);
+    border: 2px solid rgba(255,255,255,.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .7rem;
+    font-weight: 700;
+    transition: background .3s, border-color .3s;
+}
+.cc-pb-step.active .cc-pb-dot {
+    background: #FF6B9D;
+    border-color: #FF6B9D;
+    box-shadow: 0 0 8px rgba(255,107,157,.5);
+    color: #fff;
+}
+.cc-pb-step.done .cc-pb-dot {
+    background: rgba(255,255,255,.25);
+    border-color: rgba(255,255,255,.4);
+}
+.cc-pb-arrow {
+    color: rgba(255,255,255,.3);
+    font-size: .7rem;
+    margin: 0 .3rem;
+}
+.cc-pb-step.active + .cc-pb-arrow,
+.cc-pb-step.done  + .cc-pb-arrow { color: rgba(255,255,255,.5); }
+
+/* Close button on progress bar */
+.cc-pb-close {
+    position: absolute;
+    right: 1rem;
+    top: 50%; transform: translateY(-50%);
+    background: none; border: none;
+    color: rgba(255,255,255,.5);
+    font-size: 1rem; cursor: pointer;
+    line-height: 1;
+    transition: color .2s;
+}
+.cc-pb-close:hover { color: #fff; }
+
+/* ── Mobile tweaks ──────────────────────────────────────────── */
+@media (max-width: 600px) {
+    .cc-welcome { padding: 2rem 1.25rem 1.5rem; }
+    .cc-welcome h2 { font-size: 1.3rem; }
+    .cc-progress-bar { top: 60px; padding: .5rem 2rem .5rem 1rem; }
+    .cc-pb-step span { display: none; } /* show only dots on mobile */
+    .cc-tooltip { max-width: 180px; font-size: .82rem; }
+}

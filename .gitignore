@@ -1,0 +1,14 @@
+# Local credentials
+config/local.php
+.env
+.env.*
+
+# Dependencies
+vendor/
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
